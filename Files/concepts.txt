@@ -1,0 +1,25 @@
+Why use UploadFile?
+
+UploadFile uses Python's SpooledTemporaryFile.
+
+- Initially, the uploaded file is stored in memory.
+- When it exceeds a certain size threshold, it is moved to disk.
+- It provides a file-like interface, making it compatible with libraries that expect file-like objects.
+
+It also provides useful attributes such as filename, content_type and file, along with asynchronous
+methods like read(), write(), seek() and close().
+
+
+WARNING: Combining Body, Form and File
+
+We cannot combine JSON Body() fields with Form() or File() fields in the same request because they
+ expect different request encodings.
+
+- Body() normally expects application/json.
+- Form() expects application/x-www-form-urlencoded.
+- File() and UploadFile use multipart/form-data.
+
+However, we can combine Form() and File() because both can be sent using multipart/form-data.
+
+*Important: UploadFile is a Python type. File() is responsible for declaring the parameter as
+an uploaded file.
