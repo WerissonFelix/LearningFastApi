@@ -16,8 +16,7 @@ async def create_submission(
     document: Annotated[UploadFile, File(description='Uploaded document (PDF)')]
     
 ):
-    student = Student(
-        name=student_name, email=student_email)
+    student = Student(name=student_name, email=student_email)
     if document.content_type != "application/pdf":
         raise HTTPException(
             status_code=400, 
