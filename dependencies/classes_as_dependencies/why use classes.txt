@@ -1,0 +1,7 @@
+Classes can be used as dependencies because they are callable.
+Unlike functions that commonly return dictionaries, classes allow
+us to organize related data into attributes and provide better IDE
+support, such as autocompletion and type checking.
+
+They are particularly useful when we want to group related parameters
+and access them through a class instance.
