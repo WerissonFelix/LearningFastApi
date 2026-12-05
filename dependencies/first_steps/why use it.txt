@@ -1,0 +1,6 @@
+Dependencies in FastAPI help us reuse code, avoid repetition, and simplify
+our endpoints. They allow us to share logic and resources, such as database
+connections and authentication, across multiple endpoints.
+
+FastAPI automatically executes dependencies and injects their results where
+needed, making our application more organized, maintainable, and scalable.
