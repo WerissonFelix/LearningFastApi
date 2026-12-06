@@ -1,0 +1,9 @@
+Sub-dependencies allow you to break complex logic into
+smaller, reusable components
+
+Code organization: Separate responsibilities into different functions.
+Reusability: Multiple dependencies can share the same sub-dependency.
+Automatic resolution: FastAPI handles execution order and passes the 
+returned values automatically.
+Efficiency: FastAPI caches shared dependencies within the same request,
+avoiding unnecessary executions.
