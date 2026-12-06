@@ -1,0 +1,3 @@
+When you don't need a dependency's return value, declaring it in
+the path operation decorator is a clean way to ensure its
+execution without unnecessary function parameters
