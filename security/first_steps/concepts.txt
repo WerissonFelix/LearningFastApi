@@ -1,0 +1,13 @@
+OAuth2PasswordBearer:
+
+Implements a security dependency that extracts Bearer tokens
+from the Authorization header
+
+tokenUrl declares the endpoint used to obtain tokens in OpenAPI
+documentation; it doesn't create that endpoint
+
+Works with Depends() to inject the extracted token into path operations
+
+Automatically returns 401 when the required Bearer token is missing or malformed
+
+Does not validate tokens or authenticate users
