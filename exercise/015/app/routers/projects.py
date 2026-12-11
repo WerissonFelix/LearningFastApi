@@ -42,6 +42,22 @@ async def create_project(project: ProjectCreate, session: db_session):
     return db_project
 
 
+@router.patch('/update/{project_id}', response_model=ProjectPublic)
+async def uptade_project(
+    project_id:int,
+    project: ProjectUpdate,
+    session: db_session
+):
+    project_db = await get_project(project_id, session)
+    project_data = project.model_dump(exclude_unset=True)
+    project_db.sqlmodel_update(project_data)
+    session.add(project_db)
+    session.commit()
+    session.refresh(project_db)
+    return project_db
+    
+
+
 
     
     
