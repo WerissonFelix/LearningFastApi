@@ -2,8 +2,6 @@ from sqlmodel import SQLModel, select,  Field
 
 from typing import Annotated
 
-from main import app
-
 class ProjectBase(SQLModel):
     name: str = Field(index=True, unique=True)
     description: str | None = None 
