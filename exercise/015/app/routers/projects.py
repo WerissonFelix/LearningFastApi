@@ -14,7 +14,7 @@ db_session = Annotated[Session, Depends(database.get_session)]
 @router.get('/', response_model=list[ProjectPublic])
 def get_all_projects(
     session: db_session,
-    offset: int = 0,
+    offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(le=100)] = 100
 ):
     projects = session.exec(

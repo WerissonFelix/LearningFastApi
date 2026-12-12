@@ -1,0 +1,44 @@
+from db.tables import Task, TaskBase, TaskCreate, TaskPublic, TaskUpdate, Project
+from fastapi import APIRouter, HTTPException, Depends, Query
+from sqlmodel import SQLModel, select, Session
+from db.database import get_session
+from typing import Annotated
+
+
+router = APIRouter(
+    prefix='/tasks',
+    tags=['task'],
+    responses={404: {'message': 'not found'}}
+)
+
+db_session = Annotated[Session, Depends(get_session)]
+
+@router.get('/all', response_model=list[TaskPublic])
+def get_all_task(
+    session: db_session,
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 100 ,
+):
+    tasks = session.exec(
+        select(Task).offset(offset).limit(limit)
+        ).all()
+
+    return tasks
+
+@router.get('/{task_id}', response_model=TaskPublic)
+def get_task_by_id(task_id: int, session: db_session):
+    task = session.exec(
+        select(Task).where(Task.id == task_id)
+        ).one_or_none()
+    if task is None:
+        raise HTTPException(status_code=404, detail="Task not found")
+    
+    return task
+    
+@router.get('/project/{project_id}', response_model=list[TaskPublic])
+def get_task_by_project(project_id: int, session: db_session):
+    tasks = session.exec(
+        select(Task).where(Task.project_id == project_id)
+        ).all()
+    
+    return tasks
