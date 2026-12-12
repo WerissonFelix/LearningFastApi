@@ -33,7 +33,7 @@ def get_project(project_id: int, session: db_session):
     
     return project
     
-@router.post('/create', response_model=ProjectPublic)
+@router.post('/create', response_model=ProjectPublic, status_code=201)
 def create_project(project: ProjectCreate, session: db_session):
     db_project = Project.model_validate(project)
     session.add(db_project)

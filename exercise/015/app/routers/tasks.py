@@ -42,3 +42,11 @@ def get_task_by_project(project_id: int, session: db_session):
         ).all()
     
     return tasks
+
+@router.post('/create', response_model=TaskPublic, status_code=201)
+def create_task(task: TaskCreate, session: db_session):
+    db_task = Task.model_validate(task)
+    session.add(db_task)
+    session.commit()
+    session.refresh(db_task)
+    return db_task
