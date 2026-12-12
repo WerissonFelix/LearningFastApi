@@ -50,3 +50,21 @@ def create_task(task: TaskCreate, session: db_session):
     session.commit()
     session.refresh(db_task)
     return db_task
+
+@router.patch('/update/{task_id}', response_model=TaskPublic)
+def update_task(task_id: int, task: TaskUpdate, session: db_session):
+    task_db = get_task_by_id(task_id, session)
+    task_data = task.model_dump(exclude_unset=True)
+    task_db.sqlmodel_update(task_data)
+    session.add(task_db)
+    session.commit()
+    session.refresh(task_db)
+    
+    return task_db
+
+@router.delete('/delete/{task_id}')
+def delete_task(task_id: int, session: db_session):
+    task_db = get_task_by_id(task_id, session)
+    session.delete(task_db)
+    session.commit()
+    return {'ok': True}
