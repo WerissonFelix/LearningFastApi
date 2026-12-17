@@ -1,4 +1,4 @@
-from sqlmodel import SQLModel, select,  Field
+from sqlmodel import SQLModel, Field, Relationship
 
 from typing import Annotated
 
@@ -8,14 +8,16 @@ class ProjectBase(SQLModel):
     
 class Project(ProjectBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
+    tasks: list["Task"] = Relationship(back_populates='project', cascade_delete=True)
     
 class ProjectPublic(ProjectBase):
+    '''class for Projects outputs'''
     id: int
-    
+   
 class ProjectCreate(ProjectBase):
     pass
     
-class ProjectUpdate(ProjectBase):
+class ProjectUpdate(SQLModel):
     name: str | None = None
     description: str | None = None
     
@@ -27,15 +29,28 @@ class TaskBase(SQLModel):
 
 class Task(TaskBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
+    project: Project = Relationship(back_populates='tasks')
+    
+class TaskPublicProject(TaskBase):
+    ''' Class for Projects outputs'''
+    id: int
+    
+class ProjectPublicTask(ProjectBase):
+    ''' 
+    class when the system needs to return
+    some project with its tasks
+    '''
+    id: int
+    tasks: list["TaskPublicProject"] = []
     
 class TaskPublic(TaskBase):
+    ''' Class for tasks outputs'''
     id: int
-    project_id: int
-
+    project: ProjectPublicTask
 class TaskCreate(TaskBase):
     pass
     
-class TaskUpdate(TaskBase):
+class TaskUpdate(SQLModel):
     project_id: int | None = None 
     description: str | None = None
     completed: bool | None = None

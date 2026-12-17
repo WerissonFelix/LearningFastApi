@@ -1,4 +1,4 @@
-from db.tables import ProjectCreate, ProjectBase, ProjectPublic, ProjectUpdate, Project
+from db.tables import ProjectCreate, ProjectPublic, ProjectUpdate, Project, TaskPublicProject
 from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlmodel import Session, select
 from typing import Annotated
@@ -32,7 +32,12 @@ def get_project(project_id: int, session: db_session):
         raise HTTPException(status_code=404, detail="Project not found")
     
     return project
-    
+
+@router.get('/tasks/{project_id}', response_model=list[TaskPublicProject])
+def get_tasks_from_project(project_id: int, session: db_session):
+    project = get_project(project_id, session)
+    return project.tasks
+       
 @router.post('/create', response_model=ProjectPublic, status_code=201)
 def create_project(project: ProjectCreate, session: db_session):
     db_project = Project.model_validate(project)
