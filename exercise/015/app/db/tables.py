@@ -34,19 +34,19 @@ class Task(TaskBase, table=True):
 class TaskPublicProject(TaskBase):
     ''' Class for Projects outputs'''
     id: int
-    
+    project: ProjectPublic
 class ProjectPublicTask(ProjectBase):
     ''' 
     class when the system needs to return
     some project with its tasks
     '''
     id: int
-    tasks: list["TaskPublicProject"] = []
+    tasks: list["TaskPublic"] = []
     
 class TaskPublic(TaskBase):
     ''' Class for tasks outputs'''
     id: int
-    project: ProjectPublicTask
+    
 class TaskCreate(TaskBase):
     pass
     

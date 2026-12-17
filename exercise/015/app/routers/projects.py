@@ -1,4 +1,4 @@
-from db.tables import ProjectCreate, ProjectPublic, ProjectUpdate, Project, TaskPublicProject
+from db.tables import ProjectCreate, ProjectPublic, ProjectUpdate, Project, TaskPublic
 from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlmodel import Session, select
 from typing import Annotated
@@ -33,7 +33,7 @@ def get_project(project_id: int, session: db_session):
     
     return project
 
-@router.get('/tasks/{project_id}', response_model=list[TaskPublicProject])
+@router.get('/tasks/{project_id}', response_model=list[TaskPublic])
 def get_tasks_from_project(project_id: int, session: db_session):
     project = get_project(project_id, session)
     return project.tasks

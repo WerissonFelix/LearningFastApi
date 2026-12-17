@@ -1,7 +1,8 @@
-from db.tables import Task, TaskBase, TaskCreate, TaskPublic, TaskUpdate, Project
+from db.tables import Task, TaskCreate, TaskPublic, TaskUpdate, Project, ProjectPublicTask, ProjectPublic
 from fastapi import APIRouter, HTTPException, Depends, Query
-from sqlmodel import SQLModel, select, Session
+from sqlmodel import select, Session
 from db.database import get_session
+from routers.projects import get_project
 from typing import Annotated
 
 
@@ -35,13 +36,18 @@ def get_task_by_id(task_id: int, session: db_session):
     
     return task
     
-@router.get('/project/{project_id}', response_model=list[TaskPublic])
-def get_task_by_project(project_id: int, session: db_session):
-    tasks = session.exec(
-        select(Task).where(Task.project_id == project_id)
-        ).all()
-    
-    return tasks
+@router.get('/project/{task_id}', response_model= ProjectPublic | ProjectPublicTask)
+def get_project_details_by_task(
+    task_id: int,
+    session: db_session,
+    show_tasks: Annotated[bool, Query(description='Show tasks')] = False
+    ):
+    task = get_task_by_id(task_id, session)
+    project = session.exec(select(Project).where(Project.id == task.project_id)).one_or_none()
+    if not show_tasks:
+        return ProjectPublic.model_validate(project)
+        
+    return ProjectPublicTask.model_validate(project)
 
 @router.post('/create', response_model=TaskPublic, status_code=201)
 def create_task(task: TaskCreate, session: db_session):
